@@ -7,7 +7,6 @@
 #
 cmake_minimum_required(VERSION 3.12...4.0)
 
-
 #-----------------------------------------------------------------------------#
 #
 #   Version
@@ -368,6 +367,9 @@ if(ALLEGRO_RASPBERRYPI)
 endif(ALLEGRO_RASPBERRYPI)
 
 if(EMSCRIPTEN)
+   # Undo policy that leads to pthread detection failure in emscripten build
+   cmake_policy(SET CMP0056 OLD)
+
    set(GL_AUTO_BUILD_TYPE "gles2+")
    set(ALLEGRO_LITTLE_ENDIAN 1)
    if (NOT ALLEGRO_SDL)
